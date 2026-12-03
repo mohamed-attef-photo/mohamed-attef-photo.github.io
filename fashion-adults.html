@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mohamed Attef - Fashion</title>
+    <!-- Bootstrap 4 CSS -->
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v5.8.2/css/all.css"
+    />
+    <!-- Google Fonts (Cairo) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <style>
+      body {
+        font-family: "Cairo", sans-serif;
+        background-color: #f8f9fa;
+        margin: 0;
+        opacity: 0;
+        transition: opacity 0.5s ease-in;
+      }
+      body.loaded {
+        opacity: 1;
+      }
+      .navbar {
+        background: linear-gradient(90deg, #2e2e2e, #75094c);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      }
+      .navbar-brand,
+      .nav-link {
+        color: #fff !important;
+      }
+      .nav-link:hover {
+        color: #e4136a !important;
+      }
+      /* .nav-item.active .nav-link {
+        color: #f1c40f !important;
+        border-bottom: 2px solid #f1c40f;
+      } */
+      .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("images/adult.jpg");
+        background-size: cover;
+        background-position: center;
+        height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+      }
+      .section-title {
+        color: #1a1a1a;
+        margin-bottom: 40px;
+        font-weight: bold;
+        text-align: center;
+      }
+      .gallery-img {
+        transition: transform 0.3s, box-shadow 0.3s;
+        border-radius: 10px;
+      }
+      .gallery-img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+      .adults-gallery {
+        background: linear-gradient(135deg, #75094c, #2e2e2e);
+        padding: 60px 0;
+      }
+      .footer {
+        background: linear-gradient(90deg, #75094c, #2e2e2e);
+        color: #fff;
+        padding: 20px 0;
+        text-align: center;
+      }
+      .footer a {
+        color: #fae900;
+        margin: 0 10px;
+        font-size: 24px;
+      }
+      .footer a:hover {
+        color: #e42e2e;
+      }
+      /* Preloader */
+      .preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease-out;
+      }
+      .preloader.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .preloader .spinner {
+        border: 5px solid #f1c40f;
+        border-top: 5px solid #fff;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      /* Pagination */
+      .pagination {
+        justify-content: center;
+        margin-top: 30px;
+      }
+      .page-item.active .page-link {
+        background-color: #f1c40f;
+        border-color: #f1c40f;
+        color: #000;
+      }
+      .page-link {
+        color: #000;
+      }
+      .page-link:hover {
+        background-color: #f1c40f;
+        color: #fff;
+      }
+      .gallery-page {
+        display: none;
+      }
+      .gallery-page.active {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Preloader -->
+    <div class="preloader">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <a class="navbar-brand" href="index.html">MA</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="fashion-adults.html">Adults Fashion</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="fashion-kids.html">Kids Fashion</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="human-stories.html">Human Stories</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="fantasy.html">Fantasy</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="media.html">Celebrities</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="https://khaled296.github.io/Photographer/about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="fashion-adults.html#contact">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" data-aos="fade-up">
+      <div>
+        <h1>Adults Fashion</h1>
+        <p>Capturing the elegance and style of adults' fashion photography.</p>
+      </div>
+    </section>
+
+    <!-- Adults Fashion Gallery -->
+    <section class="adults-gallery">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Adults Fashion Gallery</h2>
+
+        <!-- Page 1 -->
+        <div class="gallery-page active" id="page-1">
+          <div class="row">
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+              <img
+                src="images/فاشون/11&#32;copy-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 1"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+              <img
+                src="images/فاشون/14&#32;(2)-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 2"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+              <img
+                src="images/فاشون/20250525_121056-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 3"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+              <img
+                src="images/فاشون/20250525_121522-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 4"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+              <img
+                src="images/فاشون/28&#32;(2)-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 5"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+              <img
+                src="images/فاشون/34&#32;(2)-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 6"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+              <img
+                src="images/فاشون/9&#32;(2)(1)-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 7"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+              <img
+                src="images/فاشون/adult-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 8"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+              <img
+                src="images/فاشون/f12-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 9"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+              <img
+                src="images/فاشون/FB_IMG_1700914942825-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 10"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+              <img
+                src="images/فاشون/FB_IMG_1700914945377-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 11"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+              <img
+                src="images/فاشون/FB_IMG_1700914947827-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 12"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Page 2 -->
+        <div class="gallery-page" id="page-2">
+          <div class="row">
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+              <img
+                src="images/فاشون/IMG-20250523-WA0037-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 13"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+              <img
+                src="images/فاشون/received_1031740234939603-min.jpeg"
+                class="img-fluid gallery-img"
+                alt="Human Story 14"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+              <img
+                src="images/فاشون/received_1087542722230747-min.jpeg"
+                class="img-fluid gallery-img"
+                alt="Human Story 15"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+              <img
+                src="images/فاشون/received_1383438788872948-min.jpeg"
+                class="img-fluid gallery-img"
+                alt="Human Story 16"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+              <img
+                src="images/فاشون/received_202290846190653-min.jpeg"
+                class="img-fluid gallery-img"
+                alt="Human Story 17"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+              <img
+                src="images/فاشون/received_24410473208552222-min.jpeg"
+                class="img-fluid gallery-img"
+                alt="Human Story 18"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+              <img
+                src="images/فاشون/received_613771777607097-min.jpeg"
+                class="img-fluid gallery-img"
+                alt="Human Story 19"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+              <img
+                src="images/فاشون/received_749447800321472-min.jpeg"
+                class="img-fluid gallery-img"
+                alt="Human Story 20"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+              <img
+                src="images/فاشون/received_864301441233859-min.jpeg"
+                class="img-fluid gallery-img"
+                alt="Human Story 21"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+              <img
+                src="images/فاشون/SAVE_20231211_034910-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 22"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+              <img
+                src="images/فاشون/SAVE_20231211_034946-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 23"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+              <img
+                src="images/فاشون/SAVE_20231211_034958-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 24"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Page 3 -->
+        <div class="gallery-page" id="page-3">
+          <div class="row">
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+              <img
+                src="images/فاشون/SAVE_20241011_182320-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 25"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+              <img
+                src="images/فاشون/SAVE_20241011_182434-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 26"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+              <img
+                src="images/فاشون/SAVE_20241011_182505-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 27"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+              <img
+                src="images/فاشون/SAVE_20241011_182536-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 28"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+              <img
+                src="images/فاشون/SAVE_20241011_210315-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 29"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+              <img
+                src="images/فاشون/SAVE_20241220_195410-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 30"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+              <img
+                src="images/فاشون/SAVE_20241220_195501-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 31"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+              <img
+                src="images/فاشون/SAVE_20241220_195547-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 32"
+                loading="lazy"
+              />
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+              <img
+                src="images/فاشون/SAVE_20250127_244955-min.jpg"
+                class="img-fluid gallery-img"
+                alt="Human Story 33"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination Controls -->
+        <nav aria-label="Gallery pagination">
+          <ul class="pagination">
+            <li class="page-item">
+              <a class="page-link" href="fashion-adults.html#" data-page="1">1</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link" href="fashion-adults.html#" data-page="2">2</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link" href="fashion-adults.html#" data-page="3">3</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link" href="fashion-adults.html#" data-page="4">4</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>2025 Mohamed Attef. All rights reserved.</p>
+        <div>
+          <a
+            href="https://www.facebook.com/Mohamedattefphotographer?mibextid=wwXIfr"
+            target="_blank"
+            ><i class="fab fa-facebook"></i
+          ></a>
+          <a
+            href="https://www.instagram.com/mohamed_attef_photographer/"
+            target="_blank"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a href="https://wa.me/+201005475678" target="_blank"
+            ><i class="fab fa-whatsapp"></i
+          ></a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <!-- Popper.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <!-- Bootstrap 4 JS -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      // Initialize AOS
+      AOS.init();
+
+      // Preloader
+      window.addEventListener("load", function () {
+        const preloader = document.querySelector(".preloader");
+        preloader.classList.add("hidden");
+        document.body.classList.add("loaded");
+      });
+
+      // Pagination
+      const pages = document.querySelectorAll(".gallery-page");
+      const pageLinks = document.querySelectorAll(".page-link");
+      pageLinks.forEach((link) => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          const pageNum = this.getAttribute("data-page");
+          pages.forEach((page) => page.classList.remove("active"));
+          document.getElementById(`page-${pageNum}`).classList.add("active");
+          pageLinks.forEach((l) => l.parentElement.classList.remove("active"));
+          this.parentElement.classList.add("active");
+          AOS.refresh(); // Refresh AOS animations
+        });
+      });
+    </script>
+  </body>
+</html>
